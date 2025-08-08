@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS User (
+    user_ID TEXT PRIMARY KEY NOT NULL UNIQUE,
+    username TEXT NOT NULL UNIQUE,
+    password TEXT NOT NULL UNIQUE,
+    is_admin INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Post (
+    post_ID TEXT PRIMARY KEY NOT NULL UNIQUE,
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    date_posted TEXT NOT NULL,
+    user_ID TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Comment (
+    comment_ID TEXT PRIMARY KEY NOT NULL UNIQUE,
+    content TEXT NOT NULL,
+    date_posted TEXT NOT NULL,
+    post_ID TEXT NOT NULL,
+    user_ID TEXT NOT NULL
+);

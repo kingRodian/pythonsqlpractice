@@ -1,0 +1,45 @@
+Python SQL practice
+-------------------------------------------
+
+
+
+1. Figure out libs to use:
+    sqlite3
+    hashlib to hash pass
+
+
+Use postgresql psql to practice
+
+Relations:
+3 relations, User, Post and Comment
+
+User: (user_ID: string, username: string, password: string, is_admin: bool)
+Primary Key: (user_ID)
+Foreign Key: None
+
+Post: (post_ID: string, title: string, content: string, date_posted: date, user_ID: string FOREIGN)
+Primary Key: (date_posted, user_ID)
+Foreign Key: (user_ID) -> User(user_ID)
+
+Comment: (comment_ID: string, content: string, date_posted: date, post_ID: string, user_ID: string)
+Primary Key: (post_ID, date_posted, user_ID)
+Foreign Key:(user_ID) -> User(user_id), (post_ID) -> Post(date_posted, user_ID)
+
+Whether date can be used as an identifying and unique attribute for a particular 
+post depends on whether the date includes the specific time. If it does, then
+we can assume that a regular user can make two posts at the same time. However,
+if the post is made by a bot it is perhaps possible.
+
+Save password as hash and check logins up against that, never store password
+
+
+test pass for psql is king
+
+Design:
+
+CLI-Interface
+Commandline parser for interacting with db
+
+DB Interface
+interacts with the db and performs queries
+Should this be split into two parts? None
